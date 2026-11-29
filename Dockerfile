@@ -1,4 +1,4 @@
-FROM php:8.3-apache
+FROM php:8.4-apache
 
 # Paket sistem + ekstensi PHP (GD untuk konversi WebP, pgsql untuk Postgres, exif untuk rotasi foto)
 RUN apt-get update && apt-get install -y --no-install-recommends \
