@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProdukController;
+use App\Http\Controllers\Api\PelangganController;
+use App\Http\Controllers\Api\SupplierController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -24,6 +26,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/produk/{produk}', [ProdukController::class, 'show']);
     Route::put('/produk/{produk}', [ProdukController::class, 'update']);
     Route::delete('/produk/{produk}', [ProdukController::class, 'destroy']);
+
+    Route::apiResource('pelanggan', PelangganController::class);
+    Route::apiResource('supplier', SupplierController::class);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
