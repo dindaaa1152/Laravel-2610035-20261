@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProdukController;
 use App\Http\Controllers\Api\PelangganController;
 use App\Http\Controllers\Api\SupplierController;
+use App\Http\Controllers\Api\BarangMasukController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -29,6 +30,12 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('pelanggan', PelangganController::class);
     Route::apiResource('supplier', SupplierController::class);
+
+    Route::get('/barang-masuk/referensi', [BarangMasukController::class, 'referensi']);
+    Route::get('/barang-masuk', [BarangMasukController::class, 'index']);
+    Route::post('/barang-masuk', [BarangMasukController::class, 'store']);
+    Route::get('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'show']);
+    Route::delete('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
